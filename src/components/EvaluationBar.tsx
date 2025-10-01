@@ -62,7 +62,8 @@ const EvaluationBar: React.FC<EvaluationBarProps> = ({ game, depth = 15 }) => {
 
   const getEvaluationHeight = () => {
     // Convert evaluation to a percentage (50% is equal)
-    const percentage = (50 + (Math.tanh(evaluation / 3) * 50));
+    // Reversed the calculation so white (positive) is on top
+    const percentage = (50 - (Math.tanh(evaluation / 3) * 50));
     return `${percentage}%`;
   };
 
@@ -71,10 +72,10 @@ const EvaluationBar: React.FC<EvaluationBarProps> = ({ game, depth = 15 }) => {
   };
 
   return (
-    <div className="flex flex-col items-center mx-4 pt-[2px]">
-      <div className="h-96 w-4 bg-gray-200 relative overflow-hidden rounded">
+    <div className="flex flex-col items-center mr-4">
+      <div className="h-[384px] w-4 bg-black relative overflow-hidden rounded border border-gray-300">
         <div
-          className="absolute bottom-0 w-full bg-black transition-all duration-300 ease-out"
+          className="absolute bottom-0 w-full bg-white transition-all duration-300 ease-out"
           style={{ height: getEvaluationHeight() }}
         />
       </div>

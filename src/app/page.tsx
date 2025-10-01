@@ -43,8 +43,10 @@ export default function Home() {
         <h1 className="text-4xl font-bold text-center mb-8">Chess Game</h1>
         <div className="flex flex-col md:flex-row gap-8 justify-center items-start">
           <div className="flex-1 max-w-2xl mx-auto">
-            <div className="flex items-start justify-center">
-              <EvaluationBar game={gameState.game} />
+            <div className="flex items-start justify-center space-x-1">
+              <div className="mt-[42px]">
+                <EvaluationBar game={gameState.game} />
+              </div>
               <Chessboard game={gameState.game} onMove={handleMove} />
             </div>
             <div className="mt-4 flex justify-center">

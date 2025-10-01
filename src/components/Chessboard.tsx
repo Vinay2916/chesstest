@@ -1,6 +1,50 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Chess, Square } from 'chess.js';
 
+type BoardTheme = {
+  name: string;
+  light: string;
+  dark: string;
+};
+
+const boardThemes: BoardTheme[] = [
+  { 
+    name: 'Classic',
+    light: 'bg-gray-200',
+    dark: 'bg-gray-400'
+  },
+  { 
+    name: 'Tournament',
+    light: 'bg-[#ebecd0]',
+    dark: 'bg-[#779556]'
+  },
+  { 
+    name: 'Marine',
+    light: 'bg-sky-200',
+    dark: 'bg-sky-600'
+  },
+  { 
+    name: 'Forest',
+    light: 'bg-emerald-200',
+    dark: 'bg-emerald-700'
+  },
+  { 
+    name: 'Desert',
+    light: 'bg-amber-100',
+    dark: 'bg-amber-800'
+  },
+  { 
+    name: 'Royal',
+    light: 'bg-purple-200',
+    dark: 'bg-purple-700'
+  },
+  { 
+    name: 'Coral',
+    light: 'bg-rose-200',
+    dark: 'bg-rose-600'
+  }
+];
+
 interface ChessboardProps {
   game: Chess;
   onMove: (move: { from: string; to: string }) => void;
@@ -15,6 +59,7 @@ const Chessboard: React.FC<ChessboardProps> = ({ game, onMove }) => {
   const [selectedSquare, setSelectedSquare] = useState<string | null>(null);
   const [showHeatmap, setShowHeatmap] = useState(false);
   const [autoHeatmap, setAutoHeatmap] = useState(false);
+  const [currentTheme, setCurrentTheme] = useState<BoardTheme>(boardThemes[0]);
   
   useEffect(() => {
     if (autoHeatmap) {
@@ -124,7 +169,7 @@ const Chessboard: React.FC<ChessboardProps> = ({ game, onMove }) => {
       <div
         key={square}
         className={`w-12 h-12 flex items-center justify-center text-4xl cursor-pointer relative
-          ${isLight ? 'bg-gray-200' : 'bg-gray-400'}
+          ${isLight ? currentTheme.light : currentTheme.dark}
           ${isSelected ? 'bg-yellow-200' : ''}
           ${isLegalMove ? 'hover:bg-green-200' : ''}`}
         onClick={() => handleSquareClick(square)}
@@ -182,6 +227,22 @@ const Chessboard: React.FC<ChessboardProps> = ({ game, onMove }) => {
 
   return (
     <div className="flex flex-col items-center">
+      <div className="flex justify-center mb-4">
+        <select
+          className="px-3 py-1 border rounded-md text-sm bg-white shadow-sm hover:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          value={currentTheme.name}
+          onChange={(e) => {
+            const newTheme = boardThemes.find(t => t.name === e.target.value);
+            if (newTheme) setCurrentTheme(newTheme);
+          }}
+        >
+          {boardThemes.map(theme => (
+            <option key={theme.name} value={theme.name}>
+              {theme.name}
+            </option>
+          ))}
+        </select>
+      </div>
       <div className="flex justify-center">
         {renderBoard()}
       </div>
